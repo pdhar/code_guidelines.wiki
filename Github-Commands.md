@@ -1,7 +1,6 @@
 ```bash
 
 # Pull particular branch to local only
-
 git clone -b <branch name> --single-branch < git clone url >
 
 # Viewing Remote Origin

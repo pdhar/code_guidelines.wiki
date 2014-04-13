@@ -1,3 +1,12 @@
+Resources:
+http://stackoverflow.com/questions/8706012/login-to-other-users-account-with-deviseactive-adminswitch-user
+
+https://github.com/flyerhzm/switch_user/issues/28
+
+http://dennismonsewicz.com/post/73531898376/devise-fast-user-switching-using-a-custom
+
+http://kyan.com/blog/2013/10/11/devise-authentication-strategies
+
 make user email not required in the model level
 
 ```ruby

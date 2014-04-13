@@ -14,6 +14,8 @@ create migration to remove user email index
 ```bash
 rails g migration update_index_on_users
 ```
+
+update the migration code as follows: (Note: if fixing indexes on dev env comment the if condition and run on dev.
 ```ruby
 
 class UpdateIndexOnUsers < ActiveRecord::Migration

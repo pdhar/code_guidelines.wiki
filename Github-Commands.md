@@ -1,5 +1,8 @@
 ```bash
 
+# View all git remote configs
+git remote -v
+
 # Pull particular branch to local only
 git clone -b <branch name> --single-branch < git clone url >
 

@@ -1,5 +1,8 @@
 ```bash
 
+# Remove existing file from git
+git rm --cached
+
 # Push local repo to heroku master
 git push heroku <local_branch_name>:<master_branch>
 

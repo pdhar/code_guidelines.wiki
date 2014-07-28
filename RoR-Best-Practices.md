@@ -60,7 +60,7 @@ Now you have some really complex queries that you need to write do not hesitate 
 These are some of the examples from their Github page to give you an idea.
 
 ```ruby
-user = Maybe(User.find(123))
+user = Maybe(User.find_by(id: 123))
 user.name._
 
 user.subscribed?              # always true
@@ -68,5 +68,7 @@ user.subscribed?.truly?       # true if subscribed is true
 user.subscribed?.fetch(false) # same as above
 user.subscribed?.or(false)    # same as above
 
-# In this case if User.find returns a nil. the 
+# In this case if User.find_by returns a nil. Any invocation of a method on the user object will return 'Nothing'.
+
+# There are other awesome Monadics like Either and Validation. Hope you will try and incorporate them in your future projects.  
 ```

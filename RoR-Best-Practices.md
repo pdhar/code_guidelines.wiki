@@ -28,3 +28,28 @@ class AddSocialMediaThreadIdToMessages < ActiveRecord::Migration
 end
 
 ```
+
+2. Think before you write a query. I recently encountered this query below:
+
+```ruby
+class ChapterAdmin < ActiveRecord::Base
+  belongs_to :chapter
+  belongs_to :user
+end
+
+class Chapter < ActiveRecord::Base
+  has_many :chapter_admins
+
+  def admins
+    User.where(:id => ChapterAdmin.where(:chapter_id=>id).pluck(:user_id))
+  end
+end
+```
+
+Lets look at the query to retrieve admins. There are two queries hitting the database. This is unnecessary overhead when you can have a query that can do this is one Db request has shown below.
+
+```ruby
+  # Now isn't this much more pretty :)
+  has_many :admins, :class_name => "User", :through => :chapter_admins, :source => :user
+```
+

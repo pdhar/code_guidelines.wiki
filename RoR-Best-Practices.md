@@ -68,7 +68,9 @@ user.subscribed?.truly?       # true if subscribed is true
 user.subscribed?.fetch(false) # same as above
 user.subscribed?.or(false)    # same as above
 
-# In this case if User.find_by returns a nil. Any invocation of a method on the user object will return 'Nothing'.
+# In this case if User.find_by returns a nil. 
+# Any invocation of a method on the user object will return 'Nothing'.
 
-# There are other awesome Monadics like Either and Validation. Hope you will try and incorporate them in your future projects.  
+# There are other awesome Monadics like Either and Validation. 
+# Hope you will try and incorporate them in your future projects.  
 ```

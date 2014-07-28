@@ -53,4 +53,4 @@ Lets look at the query to retrieve admins. There are two queries hitting the dat
   has_many :admins, :class_name => "User", :through => :chapter_admins, :source => :user
 ```
 
-Now you have some really complex queries that you need to write do not hesitate to write your own SQL code inside a ```join()``` method. However make sure the syntax you use is not specific to a particular Db as it might cause issue if you switch from for example: PostgreSQL to MySQL. If you are still unsure about write SQL code try using ```Arel``` gem it is a really amazing tool if you every need to write complex queries that are generally associated with analytics and reporting.
+Now you have some really complex queries that you need to write do not hesitate to write your own SQL code inside a ```join()``` method. However make sure the syntax you use is not specific to a particular Db as it might cause issue if you switch from for example: PostgreSQL to MySQL. If you are still unsure about writing SQL code try using ```Arel``` gem it is a really amazing tool if you every need to write complex queries that are generally associated with analytics and reporting.

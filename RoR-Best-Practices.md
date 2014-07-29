@@ -46,16 +46,16 @@ class Chapter < ActiveRecord::Base
 end
 ```
 
-Lets look at the query to retrieve admins. There are two queries hitting the database. This is unnecessary overhead when you can have a join query that can do this is one Db request has shown below.
+Lets look at the query to retrieve admins. There are two queries hitting the database. This is an unnecessary overhead when you can have a join query that can do this is one Db request has shown below.
 
 ```ruby
   # Now isn't this much more pretty :)
   has_many :admins, :class_name => "User", :through => :chapter_admins, :source => :user
 ```
 
-Now you have some really complex queries that you need to write do not hesitate to write your own SQL code inside a ```join()``` method. However make sure the syntax you use is not specific to a particular Db as it might cause issue if you switch from for example: PostgreSQL to MySQL. If you are still unsure about writing SQL code try using ```Arel``` gem it is a really amazing tool if you every need to write complex queries that are generally associated with analytics and reporting.
+Now you have some really complex queries that you need to write do not hesitate to write your own SQL code inside a ```join()``` method. However make sure the syntax you use is not specific to a particular Db as it might cause issues if you switch from, for example: PostgreSQL to MySQL. If you are still unsure about writing SQL code try using ```Arel``` gem it is a really amazing tool if you every need to write complex queries that are generally associated with analytics and reporting.
 
-3 Do you find your self trying to handle nil invocations by wrapping your code around a ```.present?``` while this way if good enough it makes your code harder to read and you tend to repeat the same pattern over and over in your entire codebase. This is where ```Maybe``` comes into the picture. Using the gem ```Monadic``` you can handle nil invocations in an elegant way.
+3 Do you find your self trying to handle nil invocations by wrapping your code around a ```.present?``` while this way is good enough, it makes your code harder to read and you tend to repeat the same pattern over and over in your entire codebase. This is where ```Maybe``` comes into the picture. Using the gem ```Monadic``` you can handle nil invocations in an elegant way.
 
 These are some of the examples from their Github page to give you an idea.
 

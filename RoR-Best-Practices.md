@@ -107,10 +107,12 @@ Promotion.joins(:category) \
 ```
 Use Form Helpers. I have noticed that in quite a few projects that programmers tend to duplicate the form view logic over and over again. This is Form Helpers come in, this in addition to a Decorators, Presenters can make your client side code awesome. Check out the ```draper``` gem to see how you can incorporate this into your project.
 
-A simple use case for Form Helpers can be as follows
+A simple use case for Form Helpers can be as follows:
 
 ```erb
-<!-- Imagine you have a view that shows a button to connect to a social media provider. 
+
+<!-- Inside view.html.erb
+Imagine you have a view that shows a button to connect to a social media provider. 
 Now if you have 4 social media links what do you do ? 
 Do you copy the same view code 4 times over. Here is a nice way to tackle this issue. -->
 

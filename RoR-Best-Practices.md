@@ -1,6 +1,6 @@
 In this write up I will attempt to highlight some RoR best practices and some common bad practices that I have encountered so far.
 
-1 As a developer that comes from a strong SQL background I am not a strong proponent of leaving all Db checks and balances on the App side. Thing like relationships, null presence and indexes should be included in you Db migrations. This is very important if you are trying to build a scalable App. Imagine having a billion records. A single orphan record can wreck havoc on your application forcing you to rely on some hack query to make it work. You can avoid all these headaches by implementing good Db Management practices.
+1 As a developer that comes from a strong SQL background I am not a strong proponent of leaving all Db checks and balances on the App side. Things like relationships, null presence and indexes should be included in you Db migrations. This is very important if you are trying to build a scalable App. Imagine having a billion records. A single orphan record can wreck havoc on your application forcing you to rely on some hack query to make it work. You can avoid all these headaches by implementing good Db Management practices.
 
 ```ruby
 # Here are some examples

@@ -81,7 +81,7 @@ Your code is a reflection of you, bad coding style and horrible variable naming 
 show callousness in your attitude and general laziness in coding.
 
 Keep you code well indented and make sure your code doesn't look like someone randomly hit the spacebar 
-in your project files :P. If you method chain becomes unwieldy and long push it to a new line. Ex:
+in your project files :P. If your method chain becomes unwieldy and long push it to a new line. Ex:
 
 ```ruby
 

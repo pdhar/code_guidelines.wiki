@@ -85,6 +85,7 @@ in your project files :P. If you method chain becomes unwieldy and long push it 
 
 ```ruby
 
+# Example of the wrong way of writing code
 Promotion.joins(:category).where(["lft>=? and rgt<=?", c.lft, c.rgt]).joins(:shops).where(:promotions_per_shops => { :shop_id => shops_id }).count('id', :distinct => true)
 
 # You can change this to the following

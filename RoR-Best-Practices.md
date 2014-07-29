@@ -109,13 +109,25 @@ Use Form Helpers. I have noticed that in quite a few projects that programmers t
 
 A simple use case for Form Helpers can be as follows
 
-```html.erb
-<!-- Imagine you have a view that shows a button to connect to a social media provider. Now if you have 4 social 
-media links what do you do ? Do you copy the same view code 4 times over. Here is a nice way to tackle this issue. -->
+```erb
+<!-- Imagine you have a view that shows a button to connect to a social media provider. 
+Now if you have 4 social media links what do you do ? 
+Do you copy the same view code 4 times over. Here is a nice way to tackle this issue. -->
 
-<%= connected_button(@social_links[:facebook]) %>
+<%= connect_button(@social_links[:facebook], @resource, {}) %>
+<%= connect_button(@social_links[:linkedin]), @resource, {}) %>
 
- 
+```
+Now in the form helper
+```ruby
+# connect_helper.rb
 
+def connect_button(provider, resource, path_options = {})
+    path_options = path_options.merge(provider: provider, resource: resource)
 
+    button_to 'Connect Now', user_omniauth_authorize_url(path_options),
+      method: :post,
+      id: provider,
+      class: 'btn button-extend-width dark-blue-button'
+end
 ```

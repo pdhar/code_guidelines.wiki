@@ -1,6 +1,6 @@
 In this write up I will attempt to highlight some RoR best practices and some common bad practices that I have encountered so far.
 
-1 As a developer that comes from a very strong SQL background I am not a strong proponent of leaving all Db checks and balances on the App side. Thing like relationships, null presence and indexes should be included in you Db migrations. This is very important if you are trying to build a scalable App. Imagine having a billion records. A single orphan record can wreck havoc on your application forcing you to rely on some hack query to make it work. You can avoid all these headaches by implementing good Db Management practices.
+1 As a developer that comes from a strong SQL background I am not a strong proponent of leaving all Db checks and balances on the App side. Thing like relationships, null presence and indexes should be included in you Db migrations. This is very important if you are trying to build a scalable App. Imagine having a billion records. A single orphan record can wreck havoc on your application forcing you to rely on some hack query to make it work. You can avoid all these headaches by implementing good Db Management practices.
 
 ```ruby
 # Here are some examples
@@ -73,4 +73,34 @@ user.subscribed?.or(false)    # same as above
 
 # There are other awesome Monadics like Either and Validation. 
 # Hope you will try and incorporate them in your future projects.  
+```
+
+4 Coding Style (Become a Makeup Artist, Beautify you code)
+
+Your code is a reflection of you, bad coding style and horrible variable naming conventions 
+show callousness in your attitude and general laziness in coding.
+
+Keep you code well indented and make sure your code doesn't look like someone randomly hit the spacebar 
+in your project files :P. If you method chain becomes unwieldy and long push it to a new line. Ex:
+
+```ruby
+
+Promotion.joins(:category).where(["lft>=? and rgt<=?", c.lft, c.rgt]).joins(:shops).where(:promotions_per_shops => { :shop_id => shops_id }).count('id', :distinct => true)
+
+# You can change this to the following
+
+Promotion.joins(:category).
+         where(["lft>=? and rgt<=?", c.lft, c.rgt]).
+         joins(:shops).
+         where(:promotions_per_shops => { :shop_id => shops_id }).
+         count('id', :distinct => true)
+
+# Or if you want the periods prepended before the method you can also do the following
+
+Promotion.joins(:category) \
+         .where(["lft>=? and rgt<=?", c.lft, c.rgt]) \
+         .joins(:shops) \
+         .where(:promotions_per_shops => { :shop_id => shops_id }) \
+         .count('id', :distinct => true)
+
 ```

@@ -24,7 +24,7 @@ git push <remote> <local branch name>:<remote branch to push into>
 # Adding Heroku App to Git remote where <project> is the name of the heroku app
 
 # 1. Using Heroku Toolbelt
-heroku git:remote -a project
+heroku git:remote -a project -r remote_name
 # 2. Using git
 git remote add heroku git@heroku.com:project.git
  

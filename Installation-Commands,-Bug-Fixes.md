@@ -4,7 +4,7 @@
 gem install mysql2 -v '0.3.15' -- --with-mysql-config=/usr/local/mysql/bin/mysql_config
 
 #Postgres gem installation failure
-gem install pg -v '0.18.1' -- --with-pg-config=/Library/PostgreSQL/9.3/bin/pg_config
+gem install pg -v '0.18.2' -- --with-pg-config=/Library/PostgreSQL/9.3/bin/pg_config
 
 # Nokogiri gem install issue 
 # http://stackoverflow.com/questions/9134423/os-x-lion-attempting-nokogiri-install-libxml2-is-missing
